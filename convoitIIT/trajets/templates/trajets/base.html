@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titre %}Covoiturage IIT{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'trajets/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'trajets/style.css' %}">
+</head>
+<body>
+   <nav class="container py-3">
+     <a href="{% url 'liste' %}"> TRAJETS</a> |
+     <a href="% url 'publier' %">Publier un trajet</a>
+   </nav> 
+   <main class="container">
+    {% block contenu %}{% endblock %}
+   </main>
+</body>
+</html>

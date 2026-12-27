@@ -1,0 +1,7 @@
+from django.urls import path
+from trajets import views
+
+urlpatterns=[
+    path("", views.liste, name="liste"),
+    path("publier/", views.publier, name="publier"),
+]
