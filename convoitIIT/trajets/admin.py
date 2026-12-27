@@ -42,7 +42,7 @@ class ReservationInline(admin.TabularInline):
 @admin.register(Trajet)
 class TrajetAdmin(admin.ModelAdmin):
     form = TrajetAdminForm
-    list_display = ["__str__", "date_heure", "places",
+    list_display = ["__str__", "date_depart", "places",
                     "places_reservees", "places_restantes", "complet"]
     inlines = [ReservationInline]
 

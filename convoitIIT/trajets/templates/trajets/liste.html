@@ -1,9 +1,18 @@
 {% extends "base.html" %}
+
 {% block contenu %}
-  <h1> Trajets disponibles </h1>
+  <h1>Trajets disponibles</h1>
   {% for trajet in trajets %}
-     <p>{{trajet}} : {{trajet.prix}} FCFA</p>
-   {% empty %}
-    <p>Aucun trajet pour le moment.</p>
-    {% endfor %}
+    <p>
+      <a href="{{ trajet.get_absolute_url }}">{{ trajet }}</a><br>
+      {{ trajet.date_depart|date:"d/m/Y H:i" }}, {{ trajet.prix }} FCFA,
+      {% if trajet.restantes <= 0 %}
+        <strong>Complet</strong>
+      {% else %}
+        {{ trajet.restantes }} place(s) sur {{ trajet.places }}
+      {% endif %}
+    </p>
+  {% empty %}
+    <p>Aucun trajet à venir.</p>
+  {% endfor %}
 {% endblock %}

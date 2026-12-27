@@ -2,5 +2,23 @@
 
 {% block contenu %}
   <h1>{{ trajet }}</h1>
-  <p>Places restantes : {{ trajet.places_restantes }}</p>
+  <p>Conducteur : {{ trajet.conducteur }} ({{ trajet.telephone }})</p>
+  <p>Départ : {{ trajet.date_depart|date:"d/m/Y H:i" }}</p>
+  <p>Prix : {{ trajet.prix }} FCFA</p>
+  <p>
+    {% if trajet.restantes <= 0 %}
+      <strong>Complet</strong>
+    {% else %}
+      {{ trajet.restantes }} place(s) restante(s) sur {{ trajet.places }}
+    {% endif %}
+  </p>
+
+  <h2>Passagers</h2>
+  <ul>
+    {% for r in reservations %}
+      <li>{{ r.passager }} : {{ r.places }} place(s)</li>
+    {% empty %}
+      <li>Aucun passager pour le moment.</li>
+    {% endfor %}
+  </ul>
 {% endblock %}

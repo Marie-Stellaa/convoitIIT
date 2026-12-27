@@ -3,5 +3,6 @@ from trajets import views
 
 urlpatterns=[
     path("", views.liste, name="liste"),
-    path("publier/", views.publier, name="publier"),
+        path("publier/", views.publier, name="publier"),
+        path("<int:pk>/", views.detail, name="detail"),
 ]
