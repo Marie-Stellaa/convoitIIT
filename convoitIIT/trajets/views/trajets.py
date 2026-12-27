@@ -2,6 +2,9 @@ from django.db.models import F, Sum
 from django.db.models.functions import Coalesce
 from django.shortcuts import render, get_object_or_404
 from django.utils import timezone
+from django.contrib import messages
+from django.shortcuts import redirect
+from ..forms import TrajetForm
 from ..models import Trajet
 
 
@@ -25,5 +28,18 @@ def detail(request, pk):
                   {"trajet": trajet, "reservations": reservations})
 
 
+def enregistrer_trajet(request, trajet, titre, message):
+    form = TrajetForm(request.POST or None, instance=trajet)
+    if request.method == "POST" and form.is_valid():
+        trajet = form.save()
+        messages.success(request, message)
+        return redirect(trajet)
+    return render(request, "trajets/publier.html",
+                  {"form": form, "titre": titre})
+
 def publier(request):
-    return render(request, "trajets/publier.html")
+    return enregistrer_trajet(request, None, "Proposer un trajet", "Trajet publié.")
+
+def modifier(request, pk):
+    trajet = get_object_or_404(Trajet, pk=pk)
+    return enregistrer_trajet(request, trajet, "Modifier le trajet", "Trajet modifié.")

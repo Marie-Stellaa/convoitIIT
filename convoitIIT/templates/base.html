@@ -13,7 +13,11 @@
      <a href="% url 'publier' %">Publier un trajet</a>
    </nav> 
    <main class="container">
-    {% block contenu %}{% endblock %}
+    {% block contenu %}
+      {% for message in messages %}
+      <p class="alert alert-success">{{ message }}</p>
+      {% endfor %}
+    {% endblock %}
    </main>
 </body>
 </html>

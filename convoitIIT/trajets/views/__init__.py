@@ -1,1 +1,1 @@
-from .trajets import liste, detail, publier
+from .trajets import liste, detail, publier, modifier
