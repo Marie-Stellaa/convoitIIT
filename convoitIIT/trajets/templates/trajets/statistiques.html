@@ -3,7 +3,7 @@
   <h1>Statistiques</h1>
   <p>Nombre de trajets : {{ nombre }}</p>
   <p>Prix moyen par place : {{ prix_moyen|default:0|floatformat:0 }} FCFA</p>
-  <p>Places réservées : {{ places|default:0 }}</p>
+  <p>Places réservées : {{ total_places|default:0 }}</p>
   <p>Montant des réservations : {{ montant|default:0 }} FCFA</p>
   <h2>Trajets par commune de départ</h2>
   <ul>

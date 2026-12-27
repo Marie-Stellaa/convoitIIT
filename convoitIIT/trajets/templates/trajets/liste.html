@@ -1,23 +1,35 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block banniere %}
+  <img class="banniere" src="{% static 'trajets/banniere.png' %}" alt="Covoiturage IIT">
+{% endblock %}
 
 {% block contenu %}
+  <form method="get" action="{% url 'liste' %}" class="recherche">
+    {% for champ in form %}
+      <div>{{ champ.label_tag }} {{ champ }} {{ champ.errors }}</div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary">Rechercher</button>
+    <a href="{% url 'liste' %}">Effacer</a>
+  </form>
+
   <h1>Trajets disponibles</h1>
-  <form method="get" action="{% url 'liste' %}">
-  {{ form.as_p }}
-  <button type="submit" class="btn btn-primary">Rechercher</button>
-  <a href="{% url 'liste' %}">Effacer</a>
-</form>
-  {% for trajet in trajets %}
-    <p>
-      <a href="{{ trajet.get_absolute_url }}">{{ trajet }}</a><br>
-      {{ trajet.date_depart|date:"d/m/Y H:i" }}, {{ trajet.prix }} FCFA,
-      {% if trajet.restantes <= 0 %}
-        <strong>Complet</strong>
-      {% else %}
-        {{ trajet.restantes }} place(s) sur {{ trajet.places }}
-      {% endif %}
-    </p>
-  {% empty %}
-    <p>Aucun trajet à venir.</p>
-  {% endfor %}
+  <div class="cartes">
+    {% for trajet in trajets %}
+      <a class="carte" href="{{ trajet.get_absolute_url }}">
+        <strong>{{ trajet.depart }} → {{ trajet.arrivee }}</strong>
+        <span>{{ trajet.date_depart|date:"l d F, H:i" }}</span>
+        <span>Avec {{ trajet.conducteur }}</span>
+        <b>{{ trajet.prix }} FCFA</b>
+        {% if trajet.restantes <= 0 %}
+          <em class="complet">Complet</em>
+        {% else %}
+          <em>{{ trajet.restantes }} place(s) sur {{ trajet.places }}</em>
+        {% endif %}
+      </a>
+    {% empty %}
+      <p>Aucun trajet ne correspond.</p>
+    {% endfor %}
+  </div>
 {% endblock %}

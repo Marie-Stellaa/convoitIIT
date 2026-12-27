@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenu %}
+  <h1>Annuler la réservation</h1>
+  <p>Annuler les {{ reservation.places }} place(s) de {{ reservation.passager }}
+     sur le trajet {{ reservation.trajet }} ?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Confirmer l’annulation</button>
+    <a href="{{ reservation.trajet.get_absolute_url }}">Retour</a>
+  </form>
+{% endblock %}

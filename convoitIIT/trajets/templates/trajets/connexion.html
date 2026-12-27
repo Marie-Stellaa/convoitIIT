@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+   <h1>Connexion</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+  </form>
+{% endblock %}

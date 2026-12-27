@@ -73,8 +73,19 @@ def statistiques(request):
     contexte = {
         **Trajet.objects.aggregate(nombre=Count("id"), prix_moyen=Avg("prix")),
         **Reservation.objects.aggregate(
-            places=Sum("places"), montant=Sum(F("places") * F("trajet__prix"))),
+            total_places=Sum("places"),
+            montant=Sum(F("places") * F("trajet__prix")),
+        ),
         "communes": Commune.objects.annotate(n=Count("departs"))
                     .filter(n__gt=0).order_by("-n", "nom"),
     }
     return render(request, "trajets/statistiques.html", contexte)
+
+def annuler_reservation(request, pk):
+    reservation = get_object_or_404(Reservation, pk=pk)
+    trajet = reservation.trajet
+    if request.method == "POST":
+        reservation.delete()
+        messages.success(request, "Réservation annulée.")
+        return redirect(trajet)
+    return render(request, "trajets/annuler.html", {"reservation": reservation})

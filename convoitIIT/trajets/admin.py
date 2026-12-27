@@ -22,12 +22,11 @@ class DateRelativeField(forms.DateField):
 class DateHeureField(forms.SplitDateTimeField):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        # on remplace le champ date, on garde le champ heure
         self.fields = (DateRelativeField(), self.fields[1])
 
 
 class TrajetAdminForm(forms.ModelForm):
-    date_heure = DateHeureField(label="Date et heure", widget=AdminSplitDateTime)
+    date_depart = DateHeureField(label="Date et heure", widget=AdminSplitDateTime)
 
     class Meta:
         model = Trajet

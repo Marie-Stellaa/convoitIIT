@@ -18,13 +18,16 @@
   <a href="{% url 'modifier' trajet.pk %}">Modifier</a>
 
   <h2>Passagers</h2>
-  <ul>
-    {% for r in reservations %}
-      <li>{{ r.passager }} : {{ r.places }} place(s)</li>
-    {% empty %}
-      <li>Aucun passager pour le moment.</li>
-    {% endfor %}
-  </ul>
+ <ul>
+   {% for r in reservations %}
+     <li>
+       {{ r.passager }} : {{ r.places }} place(s)
+       <a href="{% url 'annuler' r.pk %}" class="btn btn-sm btn-danger">Annuler ma réservation</a>
+     </li>
+   {% empty %}
+     <li>Aucun passager pour le moment.</li>
+   {% endfor %}
+ </ul>
 
   {% if trajet.restantes > 0 %}
     <h2>Réserver</h2>

@@ -3,16 +3,30 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titre %}Covoiturage IIT{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'trajets/bootstrap.min.css' %}">
-  <link rel="stylesheet" href="{% static 'trajets/style.css' %}">
+  <link rel="stylesheet" href="{% static 'trajets/style.css' %}?v=6">
 </head>
 <body>
   <nav class="container py-3">
-    <a href="{% url 'liste' %}">Trajets</a> |
+    <a href="{% url 'liste' %}">Trajets</a>
     <a href="{% url 'publier' %}">Proposer un trajet</a>
-    | <a href="{% url 'statistiques' %}">Statistiques</a>
+    <a href="{% url 'statistiques' %}">Statistiques</a>
+    {% if user.is_authenticated %}
+      <span style="font-size:1rem">Bonjour {{ user.username }}</span>
+      <form method="post" action="{% url 'deconnexion' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-link">Déconnexion</button>
+      </form>
+    {% else %}
+      <a href="{% url 'connexion' %}">Connexion</a>
+      <a href="{% url 'inscription' %}">Inscription</a>
+    {% endif %}
   </nav>
+
+{% block banniere %}{% endblock %}
+
   <main class="container">
     {% for message in messages %}
       <p class="alert alert-success">{{ message }}</p>

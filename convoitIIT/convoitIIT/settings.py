@@ -114,6 +114,10 @@ USE_I18N = True
 
 USE_TZ = True
 
+LOGIN_URL = "connexion"
+LOGIN_REDIRECT_URL = "liste"
+LOGOUT_REDIRECT_URL = "liste"
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
