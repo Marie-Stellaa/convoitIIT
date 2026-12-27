@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     #create apps
-    'tajets.apps.TrajetsConfig',
+    'trajets.apps.TrajetsConfig',
 
 ]
 
