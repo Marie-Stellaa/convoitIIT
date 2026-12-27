@@ -1,23 +1,23 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>{% block titre %}Covoiturage IIT{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'trajets/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'trajets/style.css' %}">
+  <meta charset="UTF-8">
+  <title>{% block titre %}Covoiturage IIT{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'trajets/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'trajets/style.css' %}">
 </head>
 <body>
-   <nav class="container py-3">
-     <a href="{% url 'liste' %}"> TRAJETS</a> |
-     <a href="% url 'publier' %">Publier un trajet</a>
-   </nav> 
-   <main class="container">
-    {% block contenu %}
-      {% for message in messages %}
+  <nav class="container py-3">
+    <a href="{% url 'liste' %}">Trajets</a> |
+    <a href="{% url 'publier' %}">Proposer un trajet</a>
+    | <a href="{% url 'statistiques' %}">Statistiques</a>
+  </nav>
+  <main class="container">
+    {% for message in messages %}
       <p class="alert alert-success">{{ message }}</p>
-      {% endfor %}
-    {% endblock %}
-   </main>
+    {% endfor %}
+    {% block contenu %}{% endblock %}
+  </main>
 </body>
 </html>

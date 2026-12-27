@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenu %}
+  <h1>Statistiques</h1>
+  <p>Nombre de trajets : {{ nombre }}</p>
+  <p>Prix moyen par place : {{ prix_moyen|default:0|floatformat:0 }} FCFA</p>
+  <p>Places réservées : {{ places|default:0 }}</p>
+  <p>Montant des réservations : {{ montant|default:0 }} FCFA</p>
+  <h2>Trajets par commune de départ</h2>
+  <ul>
+    {% for c in communes %}
+      <li>{{ c.nom }} : {{ c.n }}</li>
+    {% empty %}
+      <li>Aucun trajet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

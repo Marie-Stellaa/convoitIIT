@@ -5,6 +5,9 @@
   <p>Conducteur : {{ trajet.conducteur }} ({{ trajet.telephone }})</p>
   <p>Départ : {{ trajet.date_depart|date:"d/m/Y H:i" }}</p>
   <p>Prix : {{ trajet.prix }} FCFA</p>
+  {% if trajet.commentaire %}
+    <p>Commentaire : {{ trajet.commentaire|linebreaksbr }}</p>
+  {% endif %}
   <p>
     {% if trajet.restantes <= 0 %}
       <strong>Complet</strong>
@@ -12,6 +15,7 @@
       {{ trajet.restantes }} place(s) restante(s) sur {{ trajet.places }}
     {% endif %}
   </p>
+  <a href="{% url 'modifier' trajet.pk %}">Modifier</a>
 
   <h2>Passagers</h2>
   <ul>
@@ -21,5 +25,15 @@
       <li>Aucun passager pour le moment.</li>
     {% endfor %}
   </ul>
-  <a href="{% url 'modifier' trajet.pk %}">Modifier</a>
+
+  {% if trajet.restantes > 0 %}
+    <h2>Réserver</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Réserver</button>
+    </form>
+  {% else %}
+    <p>Ce trajet est complet.</p>
+  {% endif %}
 {% endblock %}
